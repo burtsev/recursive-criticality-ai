@@ -115,9 +115,9 @@ The AGI and ASI thresholds used in the numerical scenarios are illustrative stat
 
 If you use this notebook or its results, please cite the accompanying paper:
 
-> Mikhail Burtsev. **Recursive Criticality of AI Self-Improvement.** 2026. arXiv preprint.
+> Mikhail Burtsev. **Recursive Criticality of AI Self-Improvement.** 2026. arXiv preprint -  https://arxiv.org/abs/2609.00137v1
 
-After an arXiv identifier is assigned, the citation can be updated with the corresponding arXiv number and URL.
+
 
 ## Contact
 
