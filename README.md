@@ -6,6 +6,10 @@ This repository contains the publication-ready Jupyter notebook used for the mod
 
 > The numerical scenarios are illustrative model experiments, not forecasts of AGI or ASI timelines.
 
+## Follow-up papers
+
+- [**How Close Is AI Research to Self-Amplification? Grounding Recursive Criticality in 2026 Evidence**](results/grounding-recursive-criticality-2026/) — a follow-up identification study on what the 2026 evidence can tell us about successor-driven feedback in AI research. [Read the paper (PDF)](results/grounding-recursive-criticality-2026/paper.pdf). Prepared with Claude Opus 5.5 and GPT-6.2 Sol.
+
 ## Repository contents
 
 - [`Recursive_Criticality_of_AI_Self_Improvement.ipynb`](Recursive_Criticality_of_AI_Self_Improvement.ipynb) — complete computational notebook, including the paper narrative, equations, simulations, figures, tables, and references.
