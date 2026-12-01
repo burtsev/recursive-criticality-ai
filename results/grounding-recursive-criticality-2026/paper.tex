@@ -14,7 +14,7 @@
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
-\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black,pdftitle={How Close Is AI Research to Self-Amplification?},pdfauthor={Mikhail Burtsev}}
 
 \input{numbers}
 \newcommand{\RAI}{\mathcal{R}_{\mathrm{AI}}}
@@ -29,21 +29,22 @@
 
 \author{%
   Mikhail Burtsev\\
-  London Institute for Mathematical Sciences\\
+  London Institute for Mathematical Sciences\\[3pt]
+  {\small Working paper, version 3, 1 December 2026}\\
 }
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Frontier developers report that AI systems perform a growing share of the research that produces their successors, and an independent evaluator has measured a doubling in the pace of capability growth at one laboratory. The recursive criticality model summarises whether such feedback sustains itself in one quantity, the recursive reproduction number $\RAI$, which exceeds one when the effect of a capability gain on later progress eventually grows instead of fading. We ask how tightly evidence published by METR, Anthropic, OpenAI and Google DeepMind in late 2026 constrains this quantity. If the pace at Anthropic has settled, the measurements imply $\RAI$ of at most \valRAnth{}, and less when part of the benefit comes from wider use of existing models. If the pace is still rising, the same measurements are compatible with values above one, and the answer depends on three quantities that no public source measures. The evidence therefore supports substantial subcritical feedback at one laboratory and leaves the distance to the threshold weakly constrained. We describe three readings of 2026 that diverge by 2029 and the measurement that would distinguish them sooner.
+AI already assists the research that produces its successors. Does each improvement generate enough additional progress to sustain the next? METR estimated that Anthropic's capability index rose 1.9 times as fast after October 2025 as before. In a separate randomised pilot, developers using a newer model reached the older group's eight-hour result in an estimated 4.4 active hours (estimated speed-up $1.81\times$, 95\% interval $0.98$--$3.70$). The task required the final trained weights to stay fixed. It tests whether newer tools save research time. How much of the saving contributes to a better successor remains unknown. We ask whether the recursive reproduction number $\RAI$ exceeds one, the threshold for self-amplification. At the central inputs, a settled pace gives $\RAI=\valRAnth{}$ if better models account for the entire AI-attributed increase in pace. A continuing rise in pace also permits $\RAI>1$. In one such simulation the pace itself doubles in about \valsimCdoubleYears{} years. Two regimes just below and above the threshold differ in pace by only \valsimNearGapPct{}\% after two years. These conditional comparisons illustrate why a task-level speed-up alone cannot date an intelligence explosion.
 \end{abstract}
 
 \section{Introduction}
 
 During 2026 the question of whether AI accelerates its own development moved from forecasting to measurement. An independent assessment found that Anthropic's models improved about twice as fast after October 2025 as before and judged that AI used in research caused most of the change \citep{metr2026anthropic}. OpenAI and Anthropic reported that AI agents complete or lead a substantial share of their internal research tasks \citep{openai2026jagged,anthropic2026pace}, while Google DeepMind found no statistically significant acceleration of its own models \citep{gdm2026argon}.
 
-These reports establish that AI contributes to AI research. They leave open whether the contribution sustains itself, a question that the recursive criticality model \citep{burtsev2026recursive} poses through a threshold quantity analogous to the reproduction number of an epidemic. This paper asks how tightly the 2026 evidence constrains that quantity. We derive an estimator that separates the effect of better models from the effect of wider use of existing models, show that the published measurements bound the reproduction number below one only if the pace of progress has settled (Section~\ref{sec:estimate}), and describe three readings of 2026 together with a measurement that would separate them (Section~\ref{sec:scenarios}).
+On 30 November, \citet{bravansky2026fixed} reported a different comparison. They gave developers the same engineering problem and randomly varied which model they could use. The question shifts from how much research AI performs to what a newer model adds on a particular task. To connect this experiment to recursive self-improvement, we would need to follow the resulting work through to the capabilities of a successor. We use the recursive criticality model \citep{burtsev2026recursive} to identify which parts of that chain the two METR studies measure (Sections~\ref{sec:evidence} and~\ref{sec:estimate}) and what the remaining uncertainty means for timelines (Section~\ref{sec:scenarios}).
 
 \section{The recursive criticality model}
 \label{sec:model}
@@ -92,7 +93,7 @@ When $\RAI$ is below one, the effect of an unexpected capability gain on later p
 \label{sec:evidence}
 
 \paragraph{Acceleration is measured at one laboratory.}
-On Anthropic's internal capability index, METR measured growth of 29 points per year after October 2025 against 15 before, a pace multiple of 1.9 with a 95\% interval of 1.5 to 2.8, and alternative specifications of the index gave multiples from 1.1 to 2.9 \citep{metr2026anthropic}. The same fit pooled over frontier models of all developers gives 1.4 (Figure~\ref{fig:pace}b), and the recent part of that frontier consists mostly of Anthropic models. Google DeepMind reports a slope on its own index after April 2026 that is \valkgdm{} times the earlier slope and not significantly different from it \citep{gdm2026argon}. Time horizons of public models doubled every 110 days in METR's latest fit, close to its preceding estimate of 105 days \citep{metr2026q4}. OpenAI's base-model loss on a fixed held-out set declined \vallossRatio{} times faster during 2026 than between GPT-4 and GPT-5.2 (Figure~\ref{fig:pace}a), which OpenAI attributes mostly to long-term research and compute investment \citep{pachocki2026perplexity}. A lower loss can also be bought with a larger training run, and under a standard scaling law the decline corresponds to a pace multiple of \valkloss{} in cost efficiency (90\% interval \valklossLo{} to \valklossHi{}, Appendix~\ref{app:loss}).
+On Anthropic's internal capability index, METR measured growth of 29 points per year after October 2025 against 15 before, a pace multiple of 1.9 with a 95\% interval of 1.5 to 2.8, and alternative specifications of the index gave multiples from 1.1 to 2.9 \citep{metr2026anthropic}. The same fit pooled over frontier models of all developers gives 1.4 (Figure~\ref{fig:pace}b), and the recent part of that frontier consists mostly of Anthropic models. METR judged that further acceleration over the following year posed a significant risk. It gave no estimated date for a second doubling of the pace or for superintelligence. Google DeepMind reports a slope on its own index after April 2026 that is \valkgdm{} times the earlier slope and not significantly different from it \citep{gdm2026argon}. Time horizons of public models doubled every 110 days in METR's latest fit, close to its preceding estimate of 105 days \citep{metr2026q4}. OpenAI's base-model loss on a fixed held-out set declined \vallossRatio{} times faster during 2026 than between GPT-4 and GPT-5.2 (Figure~\ref{fig:pace}a), which OpenAI attributes mostly to long-term research and compute investment \citep{pachocki2026perplexity}. A lower loss can also be bought with a larger training run, and under a standard scaling law the decline corresponds to a pace multiple of \valkloss{} in cost efficiency (90\% interval \valklossLo{} to \valklossHi{}, Appendix~\ref{app:loss}).
 
 \begin{figure}[t]
 \centering
@@ -111,50 +112,58 @@ Indicators of AI participation rose at all three laboratories (Figure~\ref{fig:c
 \label{fig:closure}
 \end{figure}
 
+\paragraph{A randomised test of model versions.}
+\citet{bravansky2026fixed} randomly assigned 17 developers to Fable~5 or Opus~4.6 and analysed seven per group after three exclusions. The participants were drawn from a developer study and lacked specialist machine-learning expertise. Each developer had eight active hours and unlimited token credits to make a fine-tuning script run faster while preserving its final weights within numerical tolerance. The Fable group reached the Opus group's eight-hour result in about 4.4 active hours ($1.81\times$ speed-up, 95\% interval $0.98$--$3.70$). After eight active hours the geometric mean script runtimes were 14.7 versus 29.5 seconds ($2.01\times$ runtime improvement, 95\% interval $0.97$--$4.51$). Both intervals include parity. The developers could pause their clocks while agents worked. Median compute spending in the Fable group was more than twice as high, and performance at comparable spending was similar over the observed overlap, with wide uncertainty. Spending was a choice made after model assignment.
+
+The closest comparison in the October assessment is an employee poll suggesting roughly twofold uplift between the same underlying model versions \citep{bravansky2026fixed,metr2026anthropic}. Agreement in scale lends some support to that poll on tasks like this one. The assessment's $1.9\times$ uses the previous annual rate of improvement on a laboratory capability index as its denominator. Multiplying the two ratios would count unlike outcomes as consecutive rounds of feedback.
+
 \section{What the measurements imply for the reproduction number}
 \label{sec:estimate}
 
-Once the pace has settled, feedback multiplies the pace that research inputs alone would sustain by $1/(1-\RAI)$, in the same way that a chain of successive infections multiplies an initial number of cases. If the pace is $k$ times its historical value and a share $s$ of the increase is caused by better models, then
+Write $k$ for the current pace relative to the historical pace, $s$ for the fraction of the increase attributed to AI, and $u$ for the share of that AI-attributed increase assigned to better models. When both the actual and input-only paces are steady, feedback alone multiplies the input-only pace by $1/(1-\RAI)$ if deployment has also stopped expanding. Allowing a continuing contribution from wider deployment gives the steady-pace decomposition derived in Appendix~\ref{app:estimator},
 \begin{equation}
-\RAI = s\,\frac{k-1}{k}.
+\RAI = u\,s\,\frac{k-1}{k}.
 \label{eq:settled}
 \end{equation}
-The reproduction number is then the fraction of the current pace that is owed to better models (Figure~\ref{fig:estimate}a). METR judged that AI caused about 80\% of Anthropic's acceleration, which gives $\RAI=\valRAnth{}$ at $k=1.9$, and propagating the stated uncertainty gives a median of \valRsettled{} with a 90\% interval of \valRsettledLo{} to \valRsettledHi{} (Appendix~\ref{app:mc}). The same formula gives at most \valgdmBound{} for Google DeepMind at its reported slopes.
+At $k=1.9$ and METR's judgment that AI caused perhaps 80\% of the October 2026 increase, the all-better-models case ($u=1$) gives $\RAI=\valRAnth{}$. This is the largest steady-pace value at those inputs. Assigning half the AI effect to wider use gives $\valRAnthHalf{}$. Across the assumed input distributions, the $u=1$ median is \valRsettled{} (central 90\% of draws \valRsettledLo{}--\valRsettledHi{}). A positive steady pace with growing research inputs already requires a subcritical loop. Applying the same calculation to Google DeepMind's central slopes and assigning its entire increase to better models gives $\valgdmBound{}$. Figure~\ref{fig:estimate}a illustrates the attribution for Anthropic.
 
-Two properties of Equation~\ref{eq:settled} limit this result. The 80\% covers every effect of AI, including wider use of existing models, and if half of the AI effect reflects wider use the median falls to \valRhalf{}. A settled pace also exists only below the threshold, so Equation~\ref{eq:settled} measures the strength of feedback on the assumption that the loop is subcritical and cannot test that assumption.
+The pilot supplies an observed version contrast on one task but no laboratory-wide value for $u$. Even if the task saving were known precisely, its effect on the whole programme would depend on where the saved time goes. For example, suppose work like this occupies a fraction $f$ of active human time in a serial workflow, the rest takes as long as before, and the same work is completed. A task speed-up of $b$ then gives a total human-time speed-up of $1/(1-f+f/b)$. At $b=1.81$ this is about $1.05\times$ if $f=0.1$ and $1.29\times$ if $f=0.5$. Both shares are illustrative. A training run waiting for compute could finish on the same date in either case. The pilot also provides no measure of the change in capability on the paper's fixed-cost scale or of the fraction of an improvement incorporated into a successor.
 
-If the pace is still rising faster than inputs and wider use explain, the estimate increases by this excess acceleration divided by the product of hardness and pace (Appendix~\ref{app:estimator}). Neither the excess acceleration nor hardness has been measured. METR fitted a constant slope after October 2025, which cannot distinguish a step from a continuing rise, and noted that the acceleration could be increasing. Hardness follows from estimates of the returns to software R\&D \citep{davidson2025quick}, with a median of \valsigma{} and a 90\% interval that spans a factor of \valsigSpan{}, on a scale that has not been validated for task cost. With excess acceleration drawn at a scale of 0.3 per year, the median rises to \valRmB{} and \valPmB\% of draws exceed one (Figure~\ref{fig:estimate}b), and at a scale of 0.6 the median exceeds one. The measurements are therefore compatible with substantial subcritical feedback at Anthropic, and they do not determine the distance to the threshold.
+If the pace continues to rise, the inference also depends on how much of that rise inputs and deployment can explain, how steeply further gains become harder, and the pace over the preceding delay (Appendix~\ref{app:estimator}). METR fitted two slopes, and its public series does not resolve the recent change within the second slope. The hardness estimate comes from returns to software R\&D \citep{davidson2025quick}, with a median of \valsigma{} on a scale that has not been validated for task cost. Assuming excess acceleration at a scale of 0.3 per year and the lag history in Appendix~\ref{app:estimator} gives a median of \valRmB{}, with \valPmB{}\% of draws above one (Figure~\ref{fig:estimate}b). The share above one is a property of these sensitivity assumptions. Converting the pilot result into a revised probability would require evidence linking the tested task to overall research productivity and successor performance.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig/fig4.pdf}
-\caption{\textbf{The measurements bound $\RAI$ below one only if the pace has settled.} (a)~For a settled pace, $\RAI$ is the part of the pace owed to better models, shown for three splits of the AI effect at Anthropic. (b)~Median and 90\% interval of $\RAI$ under six sets of assumptions about wider use, hardness and the scale per year of a continuing rise in pace, with the share of draws above one.}
+\caption{\textbf{Estimates of $\RAI$ depend on whether the pace has settled.} (a)~Three allocations of Anthropic's AI-attributed gain between improved models and wider deployment at the central inputs. (b)~Medians, central 90\% intervals and shares of draws above one under six assumptions about deployment, hardness and excess acceleration.}
 \label{fig:estimate}
 \end{figure}
 
 \section{Three readings of 2026 and their consequences}
 \label{sec:scenarios}
 
-Three readings fit the same measurements and lead to different futures (Figure~\ref{fig:scenarios}, Appendix~\ref{app:sim}). Under \emph{wider use only}, the speed-up came from deploying existing models more broadly and $\RAI$ is near zero, so the pace relaxes toward the pace that inputs alone sustain once deployment saturates. Under \emph{subcritical feedback}, $\RAI$ stays near 0.4 and the pace holds at about \valuNow{} times the input-driven pace. Under \emph{supercritical feedback}, $\RAI$ is 1.2 and the pace compounds to \valsimCtwo{} times the input-driven pace within two years, unless a finite frontier raises hardness and ends the episode. After one year the supercritical pace exceeds the subcritical one by a factor of \valratioCBone{}, comparable to the uncertainty of the 2026 assessment, so the trajectory separates the readings over two to three years.
+Consider three mechanisms consistent with the laboratory pace measurement (Figure~\ref{fig:scenarios}, Appendix~\ref{app:sim}). In the \emph{wider-use} case, deployment accounts for the laboratory speed-up. Once it saturates, the pace relaxes toward the input-driven pace. A model-version benefit on one task can coexist with this case if it has little influence on the laboratory's critical path. With \emph{subcritical feedback} ($\RAI=0.4$) the pace holds at about \valuNow{} times the input-driven pace. With \emph{supercritical feedback} ($\RAI=1.2$) and constant hardness, it rises to \valsimCtwo{} times the input-driven pace within two years. Measured from its own starting pace, the supercritical trajectory takes \valsimCdoubleYears{} years to double. Rising hardness can end the episode earlier.
+
+The separation depends on how far the two regimes lie from the threshold. Starting from the same pace and holding the other assumptions fixed, $\RAI=0.95$ and $1.05$ give two-year paces of \valsimNearBelowTwo{} and \valsimNearAboveTwo{} times the input-driven pace, a difference of \valsimNearGapPct{}\%. Thus a future series could separate some regimes much sooner than others. Establishing when a difference would be detectable requires the precision and sampling schedule of future observations.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{fig/fig5.pdf}
-\caption{\textbf{Three readings of the same 2026 measurements diverge over two to three years.} (a)~Reproduction number assumed in each reading. (b)~Pace relative to the pace that research inputs alone would sustain. The dashed line adds a finite frontier to the supercritical reading.}
+\caption{\textbf{Illustrative paths from the same starting pace.} (a)~Reproduction number assumed in each case. (b)~Pace relative to the input-driven pace. Only the dashed path includes rising frontier hardness.}
 \label{fig:scenarios}
 \end{figure}
 
-A direct measurement would resolve the question sooner. It would follow comparable research teams as they gain access to successive model versions at different times, record their research inputs, and trace accepted improvements into the performance of the successor model at fixed cost. The difference in validated output between teams with newer and older models estimates the recursive gain, and the decline in output per unit of input as capability advances estimates hardness. Under the subcritical reading the threshold lies at $1/\RAI$ times the present realised gain, a factor of \valneedFactor{} at the median, and a doubling of operational closure reaches it in \valDblsettled\% of draws.
+\paragraph{Following a gain into the next model.}
+The pilot controlled which model a developer could use. A laboratory could repeat that assignment across representative teams and several model releases, recording human time, tokens and experimental compute. Parallel arms with common resource budgets would measure what each version adds for the same inputs. For an accepted optimisation, paired training runs with and without it could then measure the successor's cost of meeting the same performance target or its performance at a fixed cost. Recording when the tool first became available and when the successor first benefited would measure the end-to-end delay. Repeating this comparison as the frontier advances would help estimate how much gain survives the pipeline and how much more research the next comparable gain requires.
 
 \section{Conclusion}
 
-AI contributes to frontier AI research, and one laboratory shows credible evidence of acceleration. These observations are compatible with substantial subcritical feedback. The magnitude of the feedback and the distance to the threshold remain weakly constrained, because the estimate depends on the split between wider use and better models, on whether the pace is still rising, and on frontier hardness (Appendix~\ref{app:limits}). The measurement proposed in Section~\ref{sec:scenarios} addresses the first and third, and a second year of independent assessment addresses the second.
+The October assessment documents a faster pace of capability growth at Anthropic. The November pilot provides experimental evidence that access to a newer model can save researcher time on one engineering task, with considerable uncertainty about the size of the saving. The missing observation is what happens to the next model because those hours were saved. Until successive releases connect task gains to validated improvements at fixed cost, both a sustained increase in pace below the threshold and a self-amplifying episode remain plausible. The model relates those possibilities to time under explicit assumptions. Neither study measures the remaining distance to broadly superhuman performance, so neither supplies a date for superintelligence.
 
 
 \section*{Acknowledgments}
 This paper was prepared with Claude Opus~5.5 and GPT-6.2~Sol.
 
-{\small\sloppy
+{\small\raggedright
 \begin{thebibliography}{99}
 \setlength{\itemsep}{1.5pt}
 
@@ -172,6 +181,11 @@ J.~Becker, N.~Rush, E.~Barnes, and D.~Rein.
 N.~Bloom, C.~I. Jones, J.~Van~Reenen, and M.~Webb.
 \newblock Are ideas getting harder to find?
 \newblock \emph{American Economic Review}, 110(4):1104--1144, 2020.
+
+\bibitem[Bravansky and Mahamud(2026)]{bravansky2026fixed}
+M.~Bravansky and K.~Mahamud.
+\newblock Measuring {AI} uplift on a fixed research task.
+\newblock \href{https://metr.org/notes/2026-11-30-measuring-ai-uplift-on-a-fixed-research-task/}{METR research note, 30 November 2026}.
 
 \bibitem[Burtsev(2026)]{burtsev2026recursive}
 M.~Burtsev.
@@ -232,7 +246,6 @@ J.~Sevilla and E.~Rold\'an.
 }
 
 
-\newpage
 \appendix
 
 \section{Model equations}
@@ -245,7 +258,7 @@ The recursive criticality model \citep{burtsev2026recursive} describes capabilit
 \end{equation}
 where $r$ is the research-productivity scale, $f$ is the productivity of direct improvement and $\Phi$ is the feedback potential. Frontier hardness is $\sigma=-\mathrm{d}\ln f/\mathrm{d}x$ and the realised recursive gain is $g=\partial\Phi/\partial x=\chi a$. Capability is measured in nats, so one unit of $x$ is an $e$-fold reduction in the cost of a fixed task at fixed quality.
 
-A small perturbation $\xi$ around a trajectory with speed $v=\dot{x}$ obeys $\dot{\xi}(t)=-v\sigma\,\xi(t)+v g\,\xi(t-\tau)$ when hardness and gain are held locally constant, with characteristic equation $\lambda+v\sigma=v g\,e^{-\lambda\tau}$. All roots have negative real part when $\RAI=g/\sigma<1$ and a positive real root exists when $\RAI>1$. Near the threshold the dominant root is
+A small perturbation $\xi$ around a trajectory with speed $v=\dot{x}$ obeys $\dot{\xi}(t)=-v\sigma\,\xi(t)+v g\,\xi(t-\tau)$. Freezing $v$, $g$ and $\sigma$ locally gives the characteristic equation $\lambda+v\sigma=v g\,e^{-\lambda\tau}$. All roots have negative real part when $\RAI=g/\sigma<1$ and a positive real root exists when $\RAI>1$. Near the threshold the dominant root is
 \begin{equation}
 \lambda_\ast \simeq \frac{v\sigma\,(\RAI-1)}{1+v\sigma\,\RAI\,\tau}.
 \label{eq:root}
@@ -262,35 +275,33 @@ The feedback potential can change for two reasons. A more capable model raises i
 \end{equation}
 with hardness and gain treated as locally constant. The term $\eta$ collects every change in the benefit from AI that does not come from a change in capability.
 
-Let $v_{\mathrm{cf}}$ denote the pace without AI, which obeys Equation~\ref{eq:identity} with $g=\eta=0$, and let $m$ and $m_{\mathrm{cf}}$ denote the logarithmic rates of change of the actual and counterfactual pace. Subtracting the two versions of Equation~\ref{eq:identity} gives
+Let $v_{\mathrm{cf}}$ denote the counterfactual pace without AI, given the same path of external research inputs and the same constant hardness. It obeys Equation~\ref{eq:identity} with $g=\eta=0$. Let $m$ and $m_{\mathrm{cf}}$ denote the logarithmic rates of change of the actual and counterfactual pace. Subtracting the two versions of Equation~\ref{eq:identity} gives
 \begin{equation}
 \RAI = \frac{v(t)}{v(t-\tau)}\left[\,1-\frac{v_{\mathrm{cf}}}{v} + \frac{m-m_{\mathrm{cf}}-\eta}{\sigma\,v}\right].
 \label{eq:exact}
 \end{equation}
 
-\paragraph{Settled pace.} If both paces are steady and deployment is constant, the last term vanishes and $\RAI=1-v_{\mathrm{cf}}/v$. With the pace multiple $k=v/v_0$ relative to the historical pace $v_0$ and the share $s=(v-v_{\mathrm{cf}})/(v-v_0)$ of the increase caused by AI, this is Equation~\ref{eq:settled}. A steady pace satisfies $v=v_{\mathrm{cf}}/(1-\RAI)$, which is finite and positive only for $\RAI<1$, so Equation~\ref{eq:settled} cannot return a value above one.
+\paragraph{Settled pace and deployment.} Define $A=1-v_{\mathrm{cf}}/v=s(k-1)/k$ using $k=v/v_0$ and $s=(v-v_{\mathrm{cf}})/(v-v_0)$. If both paces are steady over the delay, $v(t)=v(t-\tau)$ and $m=m_{\mathrm{cf}}=0$. Equation~\ref{eq:exact} then gives $\RAI=A-\eta/(\sigma v)$. At constant deployment ($\eta=0$) this reduces to $A$ and gives $v=v_{\mathrm{cf}}/(1-\RAI)$. In the mixed-attribution row of Table~\ref{tab:sens} we assign $(1-u)A=\eta/(\sigma v)$ to continuing deployment growth. The result is $\RAI=uA$, Equation~\ref{eq:settled}. A completed, one-time rollout instead produces a transient. Once it ends, $\eta=0$ and the subsequent change in pace enters through $m$.
 
-\paragraph{Wider use.} Deployment that keeps expanding ($\eta>0$) sustains a higher pace at any $\RAI$. Without feedback, a single expansion raises the pace at once and lets it relax at the logarithmic rate $\sigma(v-v_{\mathrm{cf}})$, for which the bracket in Equation~\ref{eq:exact} is zero. Both cases lower the estimate, and we write the reduction as a factor $u$, the share of the AI effect that comes from better models, so that $\RAI=u\,s\,(k-1)/k$.
-
-\paragraph{Continuing rise.} If the pace rises faster than the counterfactual and wider use explain, with excess acceleration $\mu=m-m_{\mathrm{cf}}-\eta>0$, then
+\paragraph{Continuing rise.} Define $\mu=m-m_{\mathrm{cf}}-\eta$. The exact lag factor in Equation~\ref{eq:exact} is $\exp[\int_{t-\tau}^{t}m(z)\,\mathrm{d}z]$. For the rising scenarios we take $u=1$, a steady counterfactual pace and constant deployment, and assume the recent mean log-growth rate of the actual pace equals the current excess rate $\mu$. Under this lag-history assumption the scenario formula is
 \begin{equation}
-\RAI = e^{\mu\tau}\left[\,u\,s\,\frac{k-1}{k} + \frac{\mu}{\sigma\,v}\right],
+\RAI = e^{\mu\tau}\left[ A + \frac{\mu}{\sigma\,v}\right].
 \label{eq:unsettled}
 \end{equation}
-where the prefactor approximates $v(t)/v(t-\tau)$. At $\sigma=0.25$ and $v=1.9\,v_0$ the second term adds about \valperTenth{} for each 0.1 per year of excess acceleration.
+Neither study measures the lag-window rate on the model's capability scale. The four months between the releases used in the pilot measure their spacing, while its 4.4 hours measure active developer time. Each differs from $\tau$, the interval from a capability gain to its realised effect on successor research. At $\sigma=0.25$ and $v=1.9\,v_0$ the term inside the brackets increases by about \valperTenth{} for each 0.1 per year of excess acceleration.
 
-\paragraph{Response time.} Near a steady pace, Equation~\ref{eq:root} with $v(1-\RAI)=v_{\mathrm{cf}}$ gives a relaxation rate close to $\sigma v_{\mathrm{cf}}$, about \valsettleRate{} per year at the source hardness, so the pace responds to a change in gain over about three years. A pace that doubled within thirteen months is therefore unlikely to be a completed response to capability feedback at this hardness. It indicates a level shift from wider use, a loop that is still accelerating, or a hardness several times the source value, and these possibilities correspond to the rows of Figure~\ref{fig:estimate}b.
+\paragraph{Response time.} Near a steady pace with constant deployment, Equation~\ref{eq:root} and $v(1-\RAI)=v_{\mathrm{cf}}$ give a relaxation rate close to $\sigma v_{\mathrm{cf}}$. At the assumed hardness this is about \valsettleRate{} per year, an e-folding time of roughly three years for a small disturbance. METR's two fitted slopes give the average pace on either side of October 2025. They do not measure how long the transition took. A one-off increase in deployment, continued acceleration and a change in hardness can produce different responses over the same observation window.
 
-\paragraph{Numerical check.} A direct simulation of Equation~\ref{eq:dyn} with known gain, hardness and deployment recovers the true reproduction number from Equation~\ref{eq:exact} to within 0.005. The same simulation shows both failure modes of Equation~\ref{eq:settled}. For a loop with a true value of 1.2 at the source hardness, Equation~\ref{eq:settled} returns \valchkSupA{} after 1.5 years and \valchkSupC{} after five. For a loop with no feedback and a one-year expansion of deployment, it returns \valchkDep{} one year after the expansion ends.
+\paragraph{Numerical check.} A direct simulation of Equation~\ref{eq:dyn} with known gain, hardness and deployment recovers the true reproduction number from Equation~\ref{eq:exact} to within 0.005. The same simulation shows what happens if one assumes $u=1$ and applies the steady-pace Equation~\ref{eq:settled}. For a loop with a true value of 1.2 at the source hardness, Equation~\ref{eq:settled} returns \valchkSupA{} after 1.5 years and \valchkSupC{} after five. For a loop with no feedback and a one-year expansion of deployment, it returns \valchkDep{} one year after the expansion ends.
 
 \section{Evidence}
 \label{app:evidence}
 
 Table~\ref{tab:evidence} lists the published measurements used in the paper. Table~\ref{tab:ppl} gives the log-perplexity series. The values for GPT-4 Turbo, GPT-4o, GPT-5 and GPT-5.2 and all dates were read from the chart of \citet{pachocki2026perplexity}, with a reading error of about 0.002, and the remaining values are the data points of that chart.
 
-Three comparisons from these sources do not enter the estimate. METR's fit over all developers pools Anthropic models with those of other developers and is not an independent measurement. OpenAI reports growth of 16.4 points per year on its own index against an industry trend of 14, which compares different indices, populations and time windows \citep{openai2026jagged}. The 110-day doubling of time horizons is faster than the 196 days of the 2019 to 2025 record \citep{metr2026th}, and this comparison changes both the window and the task coverage. The interval for Google DeepMind in Figure~\ref{fig:pace}b is our calculation from the two reported slope intervals under independent normal errors, and \valPkgdmAbove\% of the resulting ratio distribution lies above one.
+Several additional comparisons provide context for the estimate. METR's fit over all developers pools Anthropic models with those of other developers and is not an independent measurement. OpenAI reports growth of 16.4 points per year on its own index against an industry trend of 14, which compares different indices, populations and time windows \citep{openai2026jagged}. The 110-day doubling of time horizons is faster than the 196 days of the 2019 to 2025 record \citep{metr2026th}, and this comparison changes both the window and the task coverage. The interval for Google DeepMind in Figure~\ref{fig:pace}b is our calculation from the two reported slope intervals under independent normal errors, and \valPkgdmAbove\% of the resulting ratio distribution lies above one.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Published measurements used in the paper.}
 \label{tab:evidence}
 \centering
@@ -304,6 +315,7 @@ Same fit, alternative specifications of the index & 1.1 to 2.9 & \citet{metr2026
 Same fit, frontier models of all developers pooled & 1.4 (17 to 24 points/yr) & \citet{metr2026anthropic} \\
 Share of Anthropic acceleration due to AI & about 80\%, described as a guess & \citet{metr2026anthropic} \\
 Self-reported uplift, Anthropic staff & 1.2$\times$ (Jan 2025) to 12$\times$ (Oct 2026), 3.9$\times$ per year & \citet{metr2026anthropic} \\
+Randomised model access, one fine-tuning task (Fable~5 vs Opus~4.6) & $1.81\times$ human-time speed-up (0.98--3.70), $2.01\times$ script speed-up (0.97--4.51), 95\% intervals & \citet{bravansky2026fixed} \\
 Google DeepMind capability index, slope per month & 0.091 (0.071--0.108) before April 2026, 0.118 (0.053--0.171) after & \citet{gdm2026argon} \\
 Fully delegated code changes, Google DeepMind & 7.5\% (Apr) to 11.9\% (Sep) & \citet{gdm2026argon} \\
 Time-horizon doubling, public models & 3.61 months (2.08--4.94), preceding estimate 105 days & \citet{metr2026q4} \\
@@ -318,7 +330,7 @@ Training compute for fixed performance & halves every 8 months & \citet{ho2024al
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \vspace{4pt}
 \caption{Base-model log-perplexity on OpenAI's held-out set \citep{pachocki2026perplexity}.}
 \label{tab:ppl}
@@ -342,13 +354,13 @@ GPT-5 / 5.1 & Aug 2025 & 0.893 & Internal model & Nov 2026 & 0.732 \\
 \section{Monte Carlo calculation}
 \label{app:mc}
 
-We draw $5\times10^5$ samples from the distributions in Table~\ref{tab:priors} and evaluate Equation~\ref{eq:unsettled} under six sets of assumptions (Table~\ref{tab:sens}). A script that reproduces every number and figure accompanies the paper. The calculation uses the evidence for Anthropic, the only laboratory with a measured pace multiple and an independent judgment of the share caused by AI.
+We draw $5\times10^5$ samples from the distributions in Table~\ref{tab:priors} and evaluate Equations~\ref{eq:settled} and~\ref{eq:unsettled} under six sets of assumptions (Table~\ref{tab:sens}). The accompanying script reproduces the model calculations and figures. Table~\ref{tab:evidence} records the measurements taken from the cited sources. The calculation uses the evidence for Anthropic, the only laboratory with a measured pace multiple and an independent judgment of the share caused by AI.
 
 \paragraph{Hardness.} \citet{davidson2025quick} model software progress as $\dot{S}\propto R^{\lambda}S^{1-\beta}$ with research input $R=L^{\alpha}C^{1-\alpha}$, and report distributions for $p=\lambda\alpha$ and for the returns $r=\lambda\alpha/\beta$. With $x=\ln S$, the hardness of Equation~\ref{eq:dyn} is $\sigma=\beta=p/r$, with a median of \valsigma{} and a 90\% interval of \valsigmaLo{} to \valsigmaHi{} when $p$ and $r$ are drawn independently. An earlier version of this calculation used $\lambda/r$, which omits the labour share $\alpha$ and about doubles the hardness, and the last row of Table~\ref{tab:sens} retains twice the source value as a sensitivity case. Neither mapping has been validated for the fixed-quality task cost that defines capability here.
 
-\paragraph{Pace and attribution.} The historical pace is $v_0=\valvZero{}$ nats per year, from the finding that the training compute needed for fixed performance halves every eight months \citep{ho2024algorithmic}. The pace multiple and the share caused by AI follow METR's judgments for Anthropic. The share $u$ of the AI effect that comes from better models and the excess acceleration $\mu$ have no published measurement, and the six sets of assumptions span them.
+\paragraph{Pace and attribution.} The historical pace is $v_0=\valvZero{}$ nats per year, from the finding that the training compute needed for fixed performance halves every eight months \citep{ho2024algorithmic}. The pace multiple and the share caused by AI follow METR's judgments for Anthropic. The version pilot estimates an effect on active hours for one task. It supplies neither the aggregate $u$ nor the recent excess acceleration $\mu$. We therefore retain the six sensitivity cases.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Input distributions. Entries marked with a dagger have no published measurement.}
 \label{tab:priors}
 \centering
@@ -360,7 +372,7 @@ Quantity & Distribution & Basis \\
 Pace multiple $k$ & lognormal, median 2, 95th percentile 3 & METR judgment of 2 (1.3--3) \\
 Share $s$ caused by AI & Beta(6, 2), mean 0.75 & METR judgment of about 80\% \\
 Share $u$ from better models$^\dagger$ & 1, or uniform on 0.25 to 0.75 & Table~\ref{tab:sens} \\
-Excess acceleration $\mu$$^\dagger$ & 0, or half-normal with scale 0.15, 0.3 or 0.6 yr$^{-1}$ & Table~\ref{tab:sens} \\
+Excess acceleration $\mu$ in rising cases$^\dagger$ & half-normal, scale 0.15, 0.3 or 0.6 yr$^{-1}$ & Steady rows use $\mu=-\eta$ (zero at constant deployment) \\
 Elasticity $p=\lambda\alpha$ & log-uniform on 0.15 to 0.6 & \citet{davidson2025quick} \\
 Returns to software R\&D $r$ & log-uniform on 0.4 to 3.6 & \citet{davidson2025quick} \\
 Uplift growth $\mathrm{d}\ln U/\mathrm{d}t$ & lognormal, median $\ln 3.9$, 95th percentile 1.5 times the median & Anthropic polls, 3.9$\times$ per year \\
@@ -369,7 +381,7 @@ Delay $\tau$$^\dagger$ & uniform on 0.2 to 0.4 yr & Appendix~\ref{app:loss} \\
 \end{tabular}
 \end{table}
 
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Reproduction number at Anthropic under six sets of assumptions. The last column gives the share of draws below one that reach one when the realised gain doubles.}
 \label{tab:sens}
 \centering
@@ -390,7 +402,7 @@ Scale 0.3 yr$^{-1}$ with twice the source hardness & \valRalt{} & \valRaltLo{} t
 
 \paragraph{Remaining parameters.} Table~\ref{tab:params} gives the other model parameters under the first and fourth rows of Table~\ref{tab:sens}. The realised gain is $g=\RAI\,\sigma$. The potential gain is the growth rate of the logarithm of self-reported uplift divided by the mean pace over 2025 and 2026, $a=(\mathrm{d}\ln U/\mathrm{d}t)/\bar{v}$ with $\bar{v}=v_0(1+k)/2$. This step treats self-reported uplift as the productivity gain available without constraint and attributes its growth to better models, so it overstates the potential gain if staff also used the same models more widely. Closure is $\chi=g/a$, truncated at one, and the dominant root uses Equation~\ref{eq:root} with $v=kv_0$. Under the settled reading the threshold lies at $1/\RAI$ times the present realised gain, a factor of \valneedFactor{} with a 90\% interval of \valneedLo{} to \valneedHi{}, and a tripling of the gain reaches it in \valTplsettled\% of draws.
 
-\begin{table}[h]
+\begin{table}[htbp]
 \caption{Model parameters for Anthropic in late 2026 under two readings, as medians with 90\% intervals.}
 \label{tab:params}
 \centering
@@ -422,7 +434,7 @@ The series also informs the delay. New base models appeared every \valcadPre{} y
 \section{Scenario simulation}
 \label{app:sim}
 
-The three readings integrate Equation~\ref{eq:identity} forward from November 2026 with a time step of 0.002 years and no further change in deployment ($\eta=0$). The measured history is the average pace since October 2025, which is $1.9/1.18\approx\valuNow{}$ times the input-driven pace when 80\% of the increase is due to AI. Parameters take central values, $v_0=\valvZero{}$ nats per year, $\sigma=0.25$ and $\tau=0.3$ years, and the realised gain is $g=\RAI\,\sigma$ with $\RAI$ equal to 0, 0.4 and 1.2.
+The three readings integrate Equation~\ref{eq:identity} forward from November 2026 with a time step of 0.002 years and no further change in deployment ($\eta=0$). For the lag history preceding the simulation we hold the pace at its fitted post-October 2025 average. This flat history is an assumption. The average is $1.9/1.18\approx\valuNow{}$ times the input-driven pace when 80\% of the increase is due to AI. Parameters take central values, $v_0=\valvZero{}$ nats per year, $\sigma=0.25$ and $\tau=0.3$ years, and the realised gain is $g=\RAI\,\sigma$ with $\RAI$ equal to 0, 0.4 and 1.2.
 
 Under wider use only, the pace falls to \valsimAone{} times the input-driven pace after one year and \valsimAtwo{} after two. Under subcritical feedback it stays at \valsimBtwo{}. Under supercritical feedback it reaches \valsimCone{} after one year, \valsimCtwo{} after two and \valsimCend{} by mid-2029, with a growth rate limited by the delay. The dashed line in Figure~\ref{fig:scenarios} adds the finite-frontier form of \citet{burtsev2026recursive}, $\sigma(x)=\beta/(X-x)$ with $\beta=2$ and a headroom of $X-x=8$ nats. Hardness then rises as capability advances, the reproduction number falls below one in mid-2027, and the pace peaks at \valsimDpeak{} times the input-driven pace in early 2028. After two years the pace under wider use only is \valratioAB{} times the pace under subcritical feedback, a difference close to the lower bound of METR's 2026 interval relative to its central estimate.
 

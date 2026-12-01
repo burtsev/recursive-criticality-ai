@@ -66,8 +66,13 @@ u_half = rng.uniform(0.25, 0.75, N)                     # share of the AI effect
 z = np.abs(rng.normal(0, 1, N)); tau = rng.uniform(0.2, 0.4, N)
 A = s * (k - 1) / k                                     # settled-pace term
 def Rset(sig, u, scale):
-    mu = scale * z                                      # excess acceleration (per year)
-    return np.exp(mu * tau) * (u * A + mu / (sig * v0 * k))
+    if scale == 0:
+        # At a steady pace, attribute fraction 1-u of the AI contribution to expanding deployment.
+        return u * A
+    # All rising scenarios assume constant deployment and counterfactual pace.
+    # Holding the sampled log pace growth constant over the lag gives v(t)/v(t-tau) = exp(mu*tau).
+    mu = scale * z
+    return np.exp(mu * tau) * (A + mu / (sig * v0 * k))
 SETS = [("settled", "settled pace", sig_src, 1.0, 0.0),
         ("half", "settled, half wider use", sig_src, u_half, 0.0),
         ("mA", "rising, scale 0.15", sig_src, 1.0, 0.15),
@@ -120,6 +125,20 @@ M.update(uNow=f"{U0:.1f}", simAone=f"{at(tA,pA,T0+1):.2f}", simAtwo=f"{at(tA,pA,
          simDcross=f"{float(tD[post][np.argmax(RD_[post] < 1.0)]):.1f}", simDend=f"{at(tD,pD,2029.5):.1f}",
          simDRend=f"{at(tD,RD_,2029.5):.2f}", ratioAB=f"{at(tA,pA,T0+2)/at(tB,pB,T0+2):.2f}",
          ratioCBone=f"{at(tC,pC,T0+1)/at(tB,pB,T0+1):.2f}")
+
+# Time for the constant-hardness R=1.2 trajectory to double its own starting pace.
+double_pace = 2 * at(tC, pC, T0)
+crossing = np.flatnonzero((tC > T0) & (pC >= double_pace))[0]
+bracket = slice(crossing - 1, crossing + 1)
+double_years = np.interp(double_pace, pC[bracket], tC[bracket]) - T0
+
+# Compare paces two years after the same initial history, in units of the input-driven pace.
+t_below, _, pace_below = simulate(0.95)
+t_above, _, pace_above = simulate(1.05)
+below_two = at(t_below, pace_below, T0 + 2)
+above_two = at(t_above, pace_above, T0 + 2)
+M.update(simCdoubleYears=f"{double_years:.1f}", simNearBelowTwo=f"{below_two:.2f}",
+         simNearAboveTwo=f"{above_two:.2f}", simNearGapPct=f"{100 * (above_two / below_two - 1):.0f}")
 
 # ------------------------------------------------------------------ numerical check of the exact estimator (Appendix B)
 def check_run(g, sigma, eta_fn, rho=0.3, tau_=0.3, T=6.0, dt=0.0005):

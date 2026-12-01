@@ -8,7 +8,7 @@ This repository contains the publication-ready Jupyter notebook used for the mod
 
 ## Follow-up papers
 
-- [**How Close Is AI Research to Self-Amplification? Grounding Recursive Criticality in 2026 Evidence**](results/grounding-recursive-criticality-2026/) — a follow-up identification study on what the 2026 evidence can tell us about successor-driven feedback in AI research. [Read the paper (PDF)](results/grounding-recursive-criticality-2026/paper.pdf). Prepared with Claude Opus 5.5 and GPT-6.2 Sol.
+- [**How Close Is AI Research to Self-Amplification? Grounding Recursive Criticality in 2026 Evidence**](results/grounding-recursive-criticality-2026/) — a follow-up identification study of successor-driven feedback. Version 3 (1 December 2026) incorporates METR’s randomised comparison of two model versions on a research task and examines how quickly subcritical and supercritical scenarios diverge. [Read the paper (PDF)](results/grounding-recursive-criticality-2026/paper.pdf). Prepared with Claude Opus 5.5 and GPT-6.2 Sol.
 
 ## Repository contents
 

@@ -115,6 +115,10 @@
  "simDRend": "0.28",
  "ratioAB": "0.77",
  "ratioCBone": "1.42",
+ "simCdoubleYears": "1.9",
+ "simNearBelowTwo": "2.58",
+ "simNearAboveTwo": "2.85",
+ "simNearGapPct": "10",
  "chkSupA": "0.40",
  "chkSupC": "0.84",
  "chkDep": "0.21"
